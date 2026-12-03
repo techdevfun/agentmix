@@ -67,9 +67,14 @@ export function buildMeasure(
     string,
     { agent: string; kind: string; pattern: string; commits: number }
   >();
-  const bySubject = new Map<string, ClassifiedCommit>();
+  // Revert targets by subject: several commits can share one subject,
+  // so keep every match instead of letting a later one overwrite the
+  // earlier (a plain Map keyed by subject loses all but the last).
+  const bySubject = new Map<string, ClassifiedCommit[]>();
   for (const c of classified) {
-    bySubject.set(c.subject, c);
+    const matches = bySubject.get(c.subject) ?? [];
+    matches.push(c);
+    bySubject.set(c.subject, matches);
   }
 
   let revertCommits = 0;
@@ -137,10 +142,26 @@ export function buildMeasure(
     }
 
     // Revert attribution: match Revert "<subject>" to a commit in-window.
+    // Prefer the SHA named in the revert body ("This reverts commit <sha>."),
+    // which is unambiguous; fall back to the subject, taking the first
+    // in-window match when several commits share that subject.
     const revertMatch = /^Revert\s+"([^"]+)"/i.exec(c.subject);
     if (revertMatch) {
       revertCommits += 1;
-      const target = bySubject.get(revertMatch[1] as string);
+      let target: ClassifiedCommit | undefined;
+      const shaMatch = /This reverts commit ([0-9a-f]{7,40})/i.exec(c.message);
+      if (shaMatch) {
+        const prefix = (shaMatch[1] as string).toLowerCase();
+        for (const cand of bySha.values()) {
+          if (cand.sha.toLowerCase().startsWith(prefix)) {
+            target = cand;
+            break;
+          }
+        }
+      }
+      if (!target) {
+        target = bySubject.get(revertMatch[1] as string)?.[0];
+      }
       if (target) revertsByClass[target.classification] += 1;
       else revertsUnattributed += 1;
     }

@@ -1,4 +1,4 @@
-e53779745c68014135936790c819a3e3f09bba41ee64cde2d4237931f3bbc535231c80637e69548dBenedikt Frankebenedikt@franke.techGitHubnoreply@github.com2026-12-02T18:25:53+01:002026-12-02T18:25:53+01:00Fix CI for webonyx/graphql-php 15.43.2 and bensampo/laravel-enum 5 (#2827)
+e53779745c68014135936790c819a3e3f09bba41ee64cde2d4237931f3bbc535231c80637e69548dBenedikt Frankeauthor@example.invalidGitHubnoreply@github.com2026-12-02T18:25:53+01:002026-12-02T18:25:53+01:00Fix CI for webonyx/graphql-php 15.43.2 and bensampo/laravel-enum 5 (#2827)
 
 webonyx/graphql-php 15.43.2 stops computing a field's complexity once its
 children exceed the maximum, so the pagination test needs a maximum the
@@ -11,7 +11,7 @@ lowest dependencies resolve to it.
 3	0	phpstan.neon
 1	1	tests/Unit/Schema/Directives/ComplexityDirectiveTest.php
 
-ee64cde2d4237931f3bbc535231c80637e69548d66fcd2d85abd64891ffed227ab884c2ce174ed7fBenedikt Frankebenedikt@franke.techGitHubnoreply@github.com2026-12-02T18:05:07+01:002026-12-02T18:05:07+01:00Direct agents to put tests in the existing test class of the subject (#2826)
+ee64cde2d4237931f3bbc535231c80637e69548d66fcd2d85abd64891ffed227ab884c2ce174ed7fBenedikt Frankeauthor@example.invalidGitHubnoreply@github.com2026-12-02T18:05:07+01:002026-12-02T18:05:07+01:00Direct agents to put tests in the existing test class of the subject (#2826)
 
 Name the test location by src path and point nested mutation tests to
 the per-relation classes in tests/Integration/Execution/MutationExecutor.
@@ -19,13 +19,13 @@ the per-relation classes in tests/Integration/Execution/MutationExecutor.
 [robot] Generated with Claude Code
 2	1	.ai/AGENTS.md
 
-66fcd2d85abd64891ffed227ab884c2ce174ed7f4e8207a173c35631307a7d5fe9d6e867c283d404Benedikt Frankebenedikt.franke@mll.comBenedikt Frankebenedikt.franke@mll.com2026-12-01T16:59:09+01:002026-12-01T16:59:09+01:00v6.77.1
+66fcd2d85abd64891ffed227ab884c2ce174ed7f4e8207a173c35631307a7d5fe9d6e867c283d404Benedikt Frankeauthor@example.invalidBenedikt Frankeauthor@example.invalid2026-12-01T16:59:09+01:002026-12-01T16:59:09+01:00v6.77.1
 
 [robot] Generated with Claude Code
 
 6	0	CHANGELOG.md
 
-4e8207a173c35631307a7d5fe9d6e867c283d4048c165c4eae2ebb85a702784d885c7b80e41e9f69Benedikt Frankebenedikt@franke.techGitHubnoreply@github.com2026-12-01T16:58:57+01:002026-12-01T16:58:57+01:00Fail nested HasOne and MorphOne upsert with an ID other than the existing related model's (#2824)
+4e8207a173c35631307a7d5fe9d6e867c283d4048c165c4eae2ebb85a702784d885c7b80e41e9f69Benedikt Frankeauthor@example.invalidGitHubnoreply@github.com2026-12-01T16:58:57+01:002026-12-01T16:58:57+01:00Fail nested HasOne and MorphOne upsert with an ID other than the existing related model's (#2824)
 
 * Fail nested HasOne and MorphOne upsert with an ID that exists nowhere
 
@@ -113,7 +113,7 @@ an ID argument with @nest, and a projected relation.
 71	0	tests/Integration/Execution/MutationExecutor/MorphOneTest.php
 7	0	tests/Utils/Models/Task.php
 
-8c165c4eae2ebb85a702784d885c7b80e41e9f6916c0eb27da15990c60ebcd84ffb427e71e41bc39Benedikt Frankebenedikt@franke.techGitHubnoreply@github.com2026-11-30T17:27:13+01:002026-11-30T17:27:13+01:00Let git worktrees run their own compose project (#2822)
+8c165c4eae2ebb85a702784d885c7b80e41e9f6916c0eb27da15990c60ebcd84ffb427e71e41bc39Benedikt Frankeauthor@example.invalidGitHubnoreply@github.com2026-11-30T17:27:13+01:002026-11-30T17:27:13+01:00Let git worktrees run their own compose project (#2822)
 
 All checkouts shared the compose project `lighthouse`, so concurrent test runs
 from several git worktrees truncated each other's tables in one mysql container.
@@ -127,7 +127,7 @@ share one image instead of each building their own.
 9	0	CONTRIBUTING.md
 1	0	docker-compose.yml
 
-16c0eb27da15990c60ebcd84ffb427e71e41bc39dc93e51439acd38699bfaa2879b6521ebbee8206Benedikt Frankebenedikt@franke.techGitHubnoreply@github.com2026-11-30T16:54:36+01:002026-11-30T16:54:36+01:00Fix Rector config for rector/rector 2.9 (#2819)
+16c0eb27da15990c60ebcd84ffb427e71e41bc39dc93e51439acd38699bfaa2879b6521ebbee8206Benedikt Frankeauthor@example.invalidGitHubnoreply@github.com2026-11-30T16:54:36+01:002026-11-30T16:54:36+01:00Fix Rector config for rector/rector 2.9 (#2819)
 
 * Fix Rector config for rector/rector 2.9
 
@@ -145,25 +145,25 @@ replacement ExplicitNullableObjectInstanceRector.
 2	2	tests/Integration/Schema/Directives/BuilderDirectiveTest.php
 2	2	tests/Utils/Models/Location.php
 
-dc93e51439acd38699bfaa2879b6521ebbee8206afe79fe1e494fffcb86673d5438fc4e28e37960bBenedikt Frankebenedikt.franke@mll.comBenedikt Frankebenedikt.franke@mll.com2026-11-30T16:47:15+01:002026-11-30T16:47:15+01:00v6.77.0
+dc93e51439acd38699bfaa2879b6521ebbee8206afe79fe1e494fffcb86673d5438fc4e28e37960bBenedikt Frankeauthor@example.invalidBenedikt Frankeauthor@example.invalid2026-11-30T16:47:15+01:002026-11-30T16:47:15+01:00v6.77.0
 
 [robot] Generated with Claude Code
 
 10	0	CHANGELOG.md
 
-afe79fe1e494fffcb86673d5438fc4e28e37960bf63afefb0a20e3581b9e09015657f2e76b3c3066Benedikt Frankebenedikt@franke.techGitHubnoreply@github.com2026-11-30T16:41:47+01:002026-11-30T16:41:47+01:00Replay subscriptions with enum variables (#1415)
+afe79fe1e494fffcb86673d5438fc4e28e37960bf63afefb0a20e3581b9e09015657f2e76b3c3066Benedikt Frankeauthor@example.invalidGitHubnoreply@github.com2026-11-30T16:41:47+01:002026-11-30T16:41:47+01:00Replay subscriptions with enum variables (#1415)
 75	2	src/Subscriptions/Subscriber.php
 170	2	tests/Integration/Subscriptions/SubscriptionTest.php
 2	0	tests/Unit/Subscriptions/Iterators/IteratorTestBase.php
 7	2	tests/Unit/Subscriptions/SubscriberTest.php
 
-f63afefb0a20e3581b9e09015657f2e76b3c3066a51b3f3f2bb7bb2113895575ab3eaef7ed1afb7bBenedikt Frankebenedikt.franke@mll.comBenedikt Frankebenedikt.franke@mll.com2026-11-30T16:19:24+01:002026-11-30T16:19:24+01:00v6.76.2
+f63afefb0a20e3581b9e09015657f2e76b3c3066a51b3f3f2bb7bb2113895575ab3eaef7ed1afb7bBenedikt Frankeauthor@example.invalidBenedikt Frankeauthor@example.invalid2026-11-30T16:19:24+01:002026-11-30T16:19:24+01:00v6.76.2
 
 [robot] Generated with Claude Code
 
 6	0	CHANGELOG.md
 
-a51b3f3f2bb7bb2113895575ab3eaef7ed1afb7ba5ff04768b56b99b858be895912f1d49ab035b1aBenedikt Frankebenedikt@franke.techGitHubnoreply@github.com2026-11-30T16:15:54+01:002026-11-30T16:15:54+01:00Fail nested BelongsTo and MorphTo connect with non-existing ID (#2067)
+a51b3f3f2bb7bb2113895575ab3eaef7ed1afb7ba5ff04768b56b99b858be895912f1d49ab035b1aBenedikt Frankeauthor@example.invalidGitHubnoreply@github.com2026-11-30T16:15:54+01:002026-11-30T16:15:54+01:00Fail nested BelongsTo and MorphTo connect with non-existing ID (#2067)
 2	0	docs/6/eloquent/nested-mutations.md
 2	0	docs/master/eloquent/nested-mutations.md
 20	1	src/Execution/Arguments/NestedBelongsTo.php
@@ -171,13 +171,13 @@ replacement ExplicitNullableObjectInstanceRector.
 62	0	tests/Integration/Execution/MutationExecutor/BelongsToTest.php
 21	0	tests/Integration/Execution/MutationExecutor/MorphToTest.php
 
-a5ff04768b56b99b858be895912f1d49ab035b1addad94f00cf3ceb50f51d509952923e3f54bf8a1Benedikt Frankebenedikt.franke@mll.comBenedikt Frankebenedikt.franke@mll.com2026-11-30T16:01:26+01:002026-11-30T16:01:26+01:00v6.76.1
+a5ff04768b56b99b858be895912f1d49ab035b1addad94f00cf3ceb50f51d509952923e3f54bf8a1Benedikt Frankeauthor@example.invalidBenedikt Frankeauthor@example.invalid2026-11-30T16:01:26+01:002026-11-30T16:01:26+01:00v6.76.1
 
 [robot] Generated with Claude Code
 
 7	0	CHANGELOG.md
 
-ddad94f00cf3ceb50f51d509952923e3f54bf8a1cf940577f91935faa4e86f460aa48222e3a43698Benedikt Frankebenedikt@franke.techGitHubnoreply@github.com2026-11-30T15:59:13+01:002026-11-30T15:59:13+01:00Detect registered types also defined in the schema when validating (#1963)
+ddad94f00cf3ceb50f51d509952923e3f54bf8a1cf940577f91935faa4e86f460aa48222e3a43698Benedikt Frankeauthor@example.invalidGitHubnoreply@github.com2026-11-30T15:59:13+01:002026-11-30T15:59:13+01:00Detect registered types also defined in the schema when validating (#1963)
 
 * Validate duplicate registered type
 
@@ -235,13 +235,13 @@ Lazy types now win like register() and overwrite() already did.
 93	0	tests/Integration/Schema/ValidatorTest.php
 37	0	tests/Unit/Schema/TypeRegistryTest.php
 
-cf940577f91935faa4e86f460aa48222e3a43698ec51e8604d9ea8512f810fc1ec2e638f80cdaf24Benedikt Frankebenedikt.franke@mll.comBenedikt Frankebenedikt.franke@mll.com2026-11-30T15:06:58+01:002026-11-30T15:06:58+01:00v6.76.0
+cf940577f91935faa4e86f460aa48222e3a43698ec51e8604d9ea8512f810fc1ec2e638f80cdaf24Benedikt Frankeauthor@example.invalidBenedikt Frankeauthor@example.invalid2026-11-30T15:06:58+01:002026-11-30T15:06:58+01:00v6.76.0
 
 [robot] Generated with Claude Code
 
 14	0	CHANGELOG.md
 
-ec51e8604d9ea8512f810fc1ec2e638f80cdaf24f2ba80451bf508154f9646c9b192cffd2c9bafd7Anders Sogaardandershagbard@gmail.comGitHubnoreply@github.com2026-11-30T15:03:37+01:002026-11-30T15:03:37+01:00Support custom root type names through the schema definition (#2077)
+ec51e8604d9ea8512f810fc1ec2e638f80cdaf24f2ba80451bf508154f9646c9b192cffd2c9bafd7Anders Sogaardauthor@example.invalidGitHubnoreply@github.com2026-11-30T15:03:37+01:002026-11-30T15:03:37+01:00Support custom root type names through the schema definition (#2077)
 
 * Add changeable root types
 
@@ -259,7 +259,7 @@ Root types are read from `schema { query: ... mutation: ... subscription: ... }`
 and `extend schema { ... }` instead of being hardcoded to Query, Mutation and
 Subscription. Without a schema definition, the default names still apply.
 
-Co-authored-by: Anders Sogaard <andershagbard@gmail.com>
+Co-authored-by: Anders Sogaard <author@example.invalid>
 
 [robot] Generated with Claude Code
 
@@ -399,7 +399,7 @@ Keeps unserializing the cache as cheap as before for schemas with default root t
 
 ---------
 
-Co-authored-by: Benedikt Franke <benedikt.franke@mll.com>
+Co-authored-by: Benedikt Franke <author@example.invalid>
 Co-authored-by: Copilot Autofix powered by AI <175728472+Copilot@users.noreply.github.com>
 23	0	docs/6/the-basics/schema.md
 23	0	docs/master/the-basics/schema.md
@@ -431,7 +431,7 @@ Co-authored-by: Copilot Autofix powered by AI <175728472+Copilot@users.noreply.g
 159	0	tests/Unit/Schema/AST/DocumentASTTest.php
 5	3	tests/Unit/Schema/ResolverProviderTest.php
 
-f2ba80451bf508154f9646c9b192cffd2c9bafd7187b3c664d3dca93c58a56e9abd3afaaeefa4203Benedikt Frankebenedikt.franke@mll.comBenedikt Frankebenedikt.franke@mll.com2026-11-30T11:59:16+01:002026-11-30T11:59:16+01:00v6.75.0
+f2ba80451bf508154f9646c9b192cffd2c9bafd7187b3c664d3dca93c58a56e9abd3afaaeefa4203Benedikt Frankeauthor@example.invalidBenedikt Frankeauthor@example.invalid2026-11-30T11:59:16+01:002026-11-30T11:59:16+01:00v6.75.0
 
 [robot] Generated with Claude Code
 
@@ -453,7 +453,7 @@ so they work for this relation too; this is now noted in the docs.
 76	0	src/Schema/Directives/MorphedByManyDirective.php
 239	0	tests/Integration/Schema/Directives/MorphedByManyDirectiveTest.php
 
-aa001c3bd1b5326a64d22c232c9875753b67da9b06bc7cb2be2e5784d5a22719a9e5ebee6a6da241Benedikt Frankebenedikt.franke@mll.comBenedikt Frankebenedikt.franke@mll.com2026-11-30T11:00:14+01:002026-11-30T11:00:14+01:00v6.74.3
+aa001c3bd1b5326a64d22c232c9875753b67da9b06bc7cb2be2e5784d5a22719a9e5ebee6a6da241Benedikt Frankeauthor@example.invalidBenedikt Frankeauthor@example.invalid2026-11-30T11:00:14+01:002026-11-30T11:00:14+01:00v6.74.3
 
 [robot] Generated with Claude Code
 
@@ -471,21 +471,21 @@ attribute.
 The paginated loader dedupes its UNION subqueries by model key, so it
 still runs one subquery per row.
 
-Co-authored-by: Lilian Giraudo <l.giraudo@la-boite-immo.com>
-Co-authored-by: Benedikt Franke <benedikt.franke@mll.com>
+Co-authored-by: Lilian Giraudo <author@example.invalid>
+Co-authored-by: Benedikt Franke <author@example.invalid>
 6	3	src/Execution/BatchLoader/RelationBatchLoader.php
 10	8	src/Execution/ModelsLoader/PaginatedModelsLoader.php
 104	0	tests/Integration/Schema/Directives/HasManyDirectiveTest.php
 52	0	tests/Integration/Schema/Directives/WithCountDirectiveTest.php
 52	0	tests/Integration/Schema/Directives/WithDirectiveTest.php
 
-f663e0e2acb553e65cb88d52efdb9014ee7198cda31e6b6e8a6feed85fea6a2a8110740cedc843b5Benedikt Frankebenedikt.franke@mll.comBenedikt Frankebenedikt.franke@mll.com2026-11-30T09:36:45+01:002026-11-30T09:36:45+01:00v6.74.2
+f663e0e2acb553e65cb88d52efdb9014ee7198cda31e6b6e8a6feed85fea6a2a8110740cedc843b5Benedikt Frankeauthor@example.invalidBenedikt Frankeauthor@example.invalid2026-11-30T09:36:45+01:002026-11-30T09:36:45+01:00v6.74.2
 
 [robot] Generated with Claude Code
 
 10	0	CHANGELOG.md
 
-a31e6b6e8a6feed85fea6a2a8110740cedc843b506955201393681399327a71db8f35aab81083e54Benedikt Frankebenedikt@franke.techGitHubnoreply@github.com2026-11-30T09:35:28+01:002026-11-30T09:35:28+01:00Improve directive descriptions and sync docs with code (#2812)
+a31e6b6e8a6feed85fea6a2a8110740cedc843b506955201393681399327a71db8f35aab81083e54Benedikt Frankeauthor@example.invalidGitHubnoreply@github.com2026-11-30T09:35:28+01:002026-11-30T09:35:28+01:00Improve directive descriptions and sync docs with code (#2812)
 
 * Format directive descriptions with one sentence per line
 
@@ -772,7 +772,7 @@ Co-authored-by: spawnia <12158000+spawnia@users.noreply.github.com>
 2	2	tests/Unit/Execution/Arguments/ArgumentSetTest.php
 1	2	tests/Unit/Rector/RootResolverSignatureRector/bootstrap.php
 
-06955201393681399327a71db8f35aab81083e540c0a21abeb75eb82ff117ffc5063f733e0dfe5e6Benedikt Frankebenedikt@franke.techGitHubnoreply@github.com2026-11-18T13:15:38+01:002026-11-18T13:15:38+01:00Count benchmarks with Tally (#2816)
+06955201393681399327a71db8f35aab81083e540c0a21abeb75eb82ff117ffc5063f733e0dfe5e6Benedikt Frankeauthor@example.invalidGitHubnoreply@github.com2026-11-18T13:15:38+01:002026-11-18T13:15:38+01:00Count benchmarks with Tally (#2816)
 
 * Count benchmarks with Tally
 
@@ -817,11 +817,11 @@ The expected numbers must come from CI, so they are not committed yet.
 0	3	phpstan.neon
 0	2	rector.php
 
-0c0a21abeb75eb82ff117ffc5063f733e0dfe5e6f8074de6956b566b12494e0fe4acb86504937dddBenedikt Frankebenedikt.franke@mll.comBenedikt Frankebenedikt.franke@mll.com2026-11-18T11:00:21+01:002026-11-18T11:00:21+01:00v6.74.1
+0c0a21abeb75eb82ff117ffc5063f733e0dfe5e6f8074de6956b566b12494e0fe4acb86504937dddBenedikt Frankeauthor@example.invalidBenedikt Frankeauthor@example.invalid2026-11-18T11:00:21+01:002026-11-18T11:00:21+01:00v6.74.1
 
 6	0	CHANGELOG.md
 
-f8074de6956b566b12494e0fe4acb86504937ddd7f5d83c25af0aa4d066e8e51378045d3e539f208Benedikt Frankebenedikt@franke.techGitHubnoreply@github.com2026-11-18T10:51:09+01:002026-11-18T10:51:09+01:00Support all versions of webonyx/graphql-php ^15 again (#2815)
+f8074de6956b566b12494e0fe4acb86504937ddd7f5d83c25af0aa4d066e8e51378045d3e539f208Benedikt Frankeauthor@example.invalidGitHubnoreply@github.com2026-11-18T10:51:09+01:002026-11-18T10:51:09+01:00Support all versions of webonyx/graphql-php ^15 again (#2815)
 
 * Support all versions of webonyx/graphql-php ^15 again
 
@@ -842,7 +842,7 @@ passes to SchemaConfig, which webonyx/graphql-php 15.39 types strictly.
 6	2	src/Federation/FederationPrinter.php
 10	1	src/Schema/TypeRegistry.php
 
-7f5d83c25af0aa4d066e8e51378045d3e539f208c40fb83fe238fd7b91331c76ab6729206140acafBenedikt Frankebenedikt.franke@mll.comBenedikt Frankebenedikt.franke@mll.com2026-11-18T09:30:37+01:002026-11-18T09:30:37+01:00ci: allow installing package versions with security advisories
+7f5d83c25af0aa4d066e8e51378045d3e539f208c40fb83fe238fd7b91331c76ab6729206140acafBenedikt Frankeauthor@example.invalidBenedikt Frankeauthor@example.invalid2026-11-18T09:30:37+01:002026-11-18T09:30:37+01:00ci: allow installing package versions with security advisories
 
 Composer blocks laravel/framework 9 to 11 because of security advisories,
 so CI can no longer install the older Laravel versions this library

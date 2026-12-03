@@ -1,10 +1,10 @@
-29196c8c771c7002c3409ef60361ed4a42963d7d952f09c30948bad732c4554a06feff0a84614f8fJack DEVphuc.tran@techdev.funJack DEVphuc.tran@techdev.fun2026-11-14T16:05:12+07:002026-11-14T16:05:12+07:00test: cover the maxDupeBlocks allowance at the 0/1/2 boundary
+29196c8c771c7002c3409ef60361ed4a42963d7d952f09c30948bad732c4554a06feff0a84614f8fJack DEVauthor@example.invalidJack DEVauthor@example.invalid2026-11-14T16:05:12+07:002026-11-14T16:05:12+07:00test: cover the maxDupeBlocks allowance at the 0/1/2 boundary
 
 Two regression tests: one duplicated block passes at allowance 1, and
 two blocks report 2/1/0 violations at allowances 0/1/2.
 64	0	tests/gates.test.ts
 
-952f09c30948bad732c4554a06feff0a84614f8f7a359972cb4e706a2255e5f3ecf4406ad2cf3659Jack DEVphuc.tran@techdev.funJack DEVphuc.tran@techdev.fun2026-11-14T16:05:09+07:002026-11-14T16:05:09+07:00fix: honour maxDupeBlocks so the dupe gate respects its allowance
+952f09c30948bad732c4554a06feff0a84614f8f7a359972cb4e706a2255e5f3ecf4406ad2cf3659Jack DEVauthor@example.invalidJack DEVauthor@example.invalid2026-11-14T16:05:09+07:002026-11-14T16:05:09+07:00fix: honour maxDupeBlocks so the dupe gate respects its allowance
 
 maxDupeBlocks was parsed, documented and loaded from config, but runGates
 hardcoded blocks.slice(0, 25) and never read it - setting an allowance of
@@ -13,19 +13,19 @@ first, then apply the existing 25-report cap; the default of 0 keeps the
 current behaviour.
 3	1	src/gates.ts
 
-7a359972cb4e706a2255e5f3ecf4406ad2cf3659e5d596df04d95da81cca699780c26fe9d207f0a5Jack DEVphuc.tran@techdev.funJack DEVphuc.tran@techdev.fun2026-11-01T15:04:01+07:002026-11-01T15:04:01+07:00readme: dev test count is 39 now
+7a359972cb4e706a2255e5f3ecf4406ad2cf3659e5d596df04d95da81cca699780c26fe9d207f0a5Jack DEVauthor@example.invalidJack DEVauthor@example.invalid2026-11-01T15:04:01+07:002026-11-01T15:04:01+07:00readme: dev test count is 39 now
 1	1	README.md
 
-e5d596df04d95da81cca699780c26fe9d207f0a52639da2bbf36e97250f2f38834b565a18c1cd014Jack DEVphuc.tran@techdev.funJack DEVphuc.tran@techdev.fun2026-11-01T15:03:55+07:002026-11-01T15:03:55+07:00e2e: assert auto base detection keeps git probing quiet on stderr
+e5d596df04d95da81cca699780c26fe9d207f0a52639da2bbf36e97250f2f38834b565a18c1cd014Jack DEVauthor@example.invalidJack DEVauthor@example.invalid2026-11-01T15:03:55+07:002026-11-01T15:03:55+07:00e2e: assert auto base detection keeps git probing quiet on stderr
 22	2	tests/e2e.test.ts
 
-2639da2bbf36e97250f2f38834b565a18c1cd01415e0868f5fa804f4745ea7806411144bac1cf8a1Jack DEVphuc.tran@techdev.funJack DEVphuc.tran@techdev.fun2026-11-01T15:03:49+07:002026-11-01T15:03:49+07:00silence git stderr while probing candidate base refs
+2639da2bbf36e97250f2f38834b565a18c1cd01415e0868f5fa804f4745ea7806411144bac1cf8a1Jack DEVauthor@example.invalidJack DEVauthor@example.invalid2026-11-01T15:03:49+07:002026-11-01T15:03:49+07:00silence git stderr while probing candidate base refs
 3	1	src/git.ts
 
-15e0868f5fa804f4745ea7806411144bac1cf8a1fcf898d45255a7346f192fea26ead0772af443d4TECHDEVask@techdev.funTECHDEVask@techdev.fun2026-10-31T14:41:09+07:002026-10-31T14:41:09+07:00ci: scope dogfood gate to pull_request events only
+15e0868f5fa804f4745ea7806411144bac1cf8a1fcf898d45255a7346f192fea26ead0772af443d4TECHDEVauthor@example.invalidTECHDEVauthor@example.invalid2026-10-31T14:41:09+07:002026-10-31T14:41:09+07:00ci: scope dogfood gate to pull_request events only
 5	12	.github/workflows/ci.yml
 
-fcf898d45255a7346f192fea26ead0772af443d42d9b8a7ef6aa52a94f12e3cac1cbe486fbc48deatechdevfunask@techdev.funtechdevfunask@techdev.fun2026-10-31T14:38:06+07:002026-10-31T14:38:06+07:00diffgate 0.1.0: 2-second pre-merge gate (complexity/dupe/growth), 38 tests green
+fcf898d45255a7346f192fea26ead0772af443d42d9b8a7ef6aa52a94f12e3cac1cbe486fbc48deatechdevfunauthor@example.invalidtechdevfunauthor@example.invalid2026-10-31T14:38:06+07:002026-10-31T14:38:06+07:00diffgate 0.1.0: 2-second pre-merge gate (complexity/dupe/growth), 38 tests green
 36	0	.github/workflows/ci.yml
 5	0	.gitignore
 21	0	LICENSE
@@ -67,8 +67,8 @@ current behaviour.
 1	0	tsconfig.check.json
 1	0	tsconfig.json
 
-2d9b8a7ef6aa52a94f12e3cac1cbe486fbc48dea0067c6a6091691c0276b91f034c3906e650c4cc4TECHDEVask@techdev.funTECHDEVask@techdev.fun2026-10-31T14:37:03+07:002026-10-31T14:37:03+07:00init: diffgate 0.1.0
+2d9b8a7ef6aa52a94f12e3cac1cbe486fbc48dea0067c6a6091691c0276b91f034c3906e650c4cc4TECHDEVauthor@example.invalidTECHDEVauthor@example.invalid2026-10-31T14:37:03+07:002026-10-31T14:37:03+07:00init: diffgate 0.1.0
 117	1	README.md
 
-0067c6a6091691c0276b91f034c3906e650c4cc4TECHDEVask@techdev.funGitHubnoreply@github.com2026-10-31T14:36:35+07:002026-10-31T14:36:35+07:00Initial commit
+0067c6a6091691c0276b91f034c3906e650c4cc4TECHDEVauthor@example.invalidGitHubnoreply@github.com2026-10-31T14:36:35+07:002026-10-31T14:36:35+07:00Initial commit
 2	0	README.md

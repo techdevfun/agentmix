@@ -2,6 +2,7 @@
  * Preflight check (Rule 7): scan publishable TEXT files for
  *  - any non-ASCII character (public content must be 100% ASCII English)
  *  - internal names that must never leak into a public repo
+ *  - any real personal email address (only allowlisted forms pass)
  * Binary files are skipped (null-byte / extension check). Exits non-zero on hits.
  *
  * The GIF in demo/ is binary and skipped; the transcript it renders from is
@@ -29,6 +30,35 @@ const WORD_RE = (w) =>
   new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i");
 
 const SKIP_DIRS = new Set(["node_modules", "dist", ".git"]);
+
+// Email check: a bare email address is a personal mailbox unless it is
+// on the allowlist. Allowed: GitHub noreply addresses, the documented
+// agent service addresses from the verified signal table, and RFC 2606
+// documentation domains (example.com / .invalid), which can never be a
+// real mailbox. Fixture logs must use author@example.invalid, never a
+// real address. The allowlist literals below are themselves allowed,
+// so this file passes its own scan.
+const EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
+const ALLOWED_EMAIL_DOMAINS = new Set([
+  "users.noreply.github.com",
+  "example.com",
+  "example.invalid",
+]);
+const ALLOWED_EMAILS = new Set([
+  "noreply@github.com",
+  "noreply@anthropic.com",
+  "codex@openai.com",
+  "cursoragent@cursor.com",
+]);
+function emailAllowed(addr) {
+  const lower = addr.toLowerCase();
+  if (ALLOWED_EMAILS.has(lower)) return true;
+  const domain = lower.split("@")[1] ?? "";
+  if (ALLOWED_EMAIL_DOMAINS.has(domain)) return true;
+  if (domain.endsWith(".invalid")) return true;
+  return false;
+}
+
 const BINARY_EXTS = new Set([
   ".gif",
   ".png",
@@ -113,6 +143,18 @@ function checkFile(full) {
       failures++;
     }
   }
+  // Extra check: no real personal email address. One hit per address
+  // per file (deduplicated) so a fixture with many repeats stays readable.
+  const seenEmails = new Set();
+  for (const m of text.matchAll(EMAIL_RE)) {
+    const addr = m[0];
+    if (seenEmails.has(addr)) continue;
+    seenEmails.add(addr);
+    if (!emailAllowed(addr)) {
+      console.error(`PERSONAL EMAIL "${addr}": ${rel}`);
+      failures++;
+    }
+  }
 }
 
 walk(ROOT);
@@ -122,5 +164,5 @@ if (failures > 0) {
   process.exit(1);
 }
 console.log(
-  `preflight OK: ${scanned} text files, 0 non-ASCII chars, 0 internal names.`,
+  `preflight OK: ${scanned} text files, 0 non-ASCII chars, 0 internal names, 0 personal emails.`,
 );

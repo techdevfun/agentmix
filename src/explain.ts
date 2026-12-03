@@ -95,7 +95,9 @@ const LIMITS = `What agentmix cannot measure (read before acting on a number)
   Repos that squash-merge everything will under-report agent share.
 - Merge-lag is a proxy: the median hours from a branch tip commit to
   its merge commit, with coverage reported. Rebase, fast-forward, and
-  squash merges distort it. It is reported, never gated on.
+  squash merges distort it. It uses author dates (not committer
+  dates), so a rebase that rewrites dates can shift it. It is
+  reported, never gated on.
 - Dependabot is dependency automation, counted under agent
   "dependabot" and shown separately in the signal breakdown. It is
   not a coding agent; subtract it if you want coding agents only.

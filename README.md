@@ -5,6 +5,8 @@ of the merged code an agent actually wrote. agentmix measures it from
 your own git history, in one command, with no signup, no token, and
 no cloud.
 
+![agentmix demo](demo/agentmix-demo.gif)
+
 ```sh
 git clone https://github.com/techdevfun/agentmix.git
 cd agentmix

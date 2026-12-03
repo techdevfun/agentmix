@@ -349,6 +349,50 @@ test("measure: revert attribution follows the reverted commit class", () => {
   assert.equal(m.revertRate, 66.7);
 });
 
+test("measure: revert with a shared subject uses the named SHA, else the first match", () => {
+  const agentTarget = agentCommit({
+    sha: "d".repeat(40),
+    authorName: "dependabot[bot]",
+    authorEmail: "1+dependabot[bot]@users.noreply.github.com",
+    subject: "chore: bump foo to 2.0",
+    message: "chore: bump foo to 2.0\n",
+  });
+  const humanTarget = commit({
+    sha: "c".repeat(40),
+    subject: "chore: bump foo to 2.0",
+    message: "chore: bump foo to 2.0\n",
+  });
+  // Names the human commit's SHA: must attribute HUMAN even though the
+  // agent commit with the same subject comes first in the window.
+  const revertBySha = commit({
+    sha: "e".repeat(40),
+    subject: 'Revert "chore: bump foo to 2.0"',
+    message: `Revert "chore: bump foo to 2.0"\n\nThis reverts commit ${"c".repeat(40)}.\n`,
+    files: [],
+  });
+  // No SHA in the body: falls back to the first in-window subject match.
+  const revertBySubject = commit({
+    sha: "f".repeat(40),
+    subject: 'Revert "chore: bump foo to 2.0"',
+    message: 'Revert "chore: bump foo to 2.0"\n',
+    files: [],
+  });
+  const m = buildMeasure(
+    [agentTarget, humanTarget, revertBySha, revertBySubject],
+    {
+      repo: "t",
+      head: null,
+      since: "90d",
+      policy: DEFAULT_POLICY,
+    },
+  );
+  assert.equal(m.revertCommits, 2);
+  assert.equal(m.revertsByClass.AGENT, 1);
+  assert.equal(m.revertsByClass.HUMAN, 1);
+  assert.equal(m.revertsUnattributed, 0);
+  assert.equal(m.revertRate, 50);
+});
+
 test("measure: merge-lag proxy median and 100% coverage", () => {
   const tip = commit({
     sha: "1".repeat(40),
