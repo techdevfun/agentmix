@@ -1,0 +1,113 @@
+# agentmix demo - real CLI output
+# (measure nuwave/lighthouse, a real public repo, since 2026-11-01;
+#  init -> measure -> check gate fail -> explain classification)
+
+$ agentmix init demo-mix
+agentmix init: created
+  demo-mix/agentmix.json
+  demo-mix/agentmix.signals.json
+Edit agentmix.json to set your policy, then run: agentmix measure
+
+$ cd demo-mix
+
+$ agentmix measure ../lighthouse --since 2026-11-01
+agentmix 0.1.0 - ../lighthouse (HEAD e53779745c68014135936790c819a3e3f09bba41, since 2026-11-01, measured 2026-12-03)
+
+Commits: 24  Lines changed: 14456 (+13135 / -1321)
+
+Detected agent share (lower bound):
+  by commits: 79.2% (19 of 24)
+  by lines:   93% (13450 of 14456)
+  Detected share (lower bound): only commits matching a verified agent signal are counted as AGENT. An agent that leaves no signal is missed, so the true agent share is at least this high.
+
+By class (commits / lines):
+  AGENT       19 / 13450
+  HUMAN        5 / 1006
+  UNKNOWN      0 / 0
+
+Top agent signals:
+  claude [message-marker] Generated with Claude Code - 19 commits
+  copilot [trailer] Co-Authored-By: Copilot - 1 commits
+  copilot [agent-email] +Copilot@users.noreply.github.com - 1 commits
+
+Reverts: 0 (0% of commits; by reverted class AGENT 0, HUMAN 0, UNKNOWN 0, unattributed 0)
+Merge-lag proxy: not measurable (0 merge commits, 0% coverage)
+Review proxy: 17 unreviewed agent commits, 2 with a human co-author or reviewer signal
+
+Weekly trend (week starting Monday, agent line share %):
+  2026-11-16  commits 4  agent lines 99.9%
+  2026-11-30  commits 20  agent lines 75.1%
+
+Verdict: AT-RISK
+  - detected agent line share 93% is over the policy limit 50%
+  - 17 agent commits have no human co-author or reviewer signal, over the budget 10
+
+$ agentmix measure ../lighthouse --since 2026-11-01 --json > measure.json
+
+$ agentmix check --measure measure.json
+agentmix 0.1.0 - ../lighthouse (HEAD e53779745c68014135936790c819a3e3f09bba41, since 2026-11-01, measured 2026-12-03)
+
+Commits: 24  Lines changed: 14456 (+13135 / -1321)
+
+Detected agent share (lower bound):
+  by commits: 79.2% (19 of 24)
+  by lines:   93% (13450 of 14456)
+  Detected share (lower bound): only commits matching a verified agent signal are counted as AGENT. An agent that leaves no signal is missed, so the true agent share is at least this high.
+
+By class (commits / lines):
+  AGENT       19 / 13450
+  HUMAN        5 / 1006
+  UNKNOWN      0 / 0
+
+Top agent signals:
+  claude [message-marker] Generated with Claude Code - 19 commits
+  copilot [trailer] Co-Authored-By: Copilot - 1 commits
+  copilot [agent-email] +Copilot@users.noreply.github.com - 1 commits
+
+Reverts: 0 (0% of commits; by reverted class AGENT 0, HUMAN 0, UNKNOWN 0, unattributed 0)
+Merge-lag proxy: not measurable (0 merge commits, 0% coverage)
+Review proxy: 17 unreviewed agent commits, 2 with a human co-author or reviewer signal
+
+Weekly trend (week starting Monday, agent line share %):
+  2026-11-16  commits 4  agent lines 99.9%
+  2026-11-30  commits 20  agent lines 75.1%
+
+Verdict: AT-RISK
+  - detected agent line share 93% is over the policy limit 50%
+  - 17 agent commits have no human co-author or reviewer signal, over the budget 10
+
+GATE FAIL
+  - detected agent line share 93% is over the policy limit 50%
+  - 17 agent commits have no human co-author or reviewer signal, over the budget 10
+exit: 1
+
+$ agentmix explain classification
+Classification rules (conservative by design)
+=============================================
+
+AGENT: the commit matches at least one verified agent signal
+  (bot login, agent email, co-author trailer, or message marker).
+  Every signal in the table was verified against a real commit on
+  GitHub; see `agentmix explain signals` for repo + SHA + date.
+  Priority when several signals match: bot login, then agent email,
+  then trailer, then message marker. All matched signals are listed
+  in the JSON output; the agent name shown is the first match.
+
+HUMAN: no agent signal matched and the author is not a bot account.
+  Read this as "no agent signal detected", NOT as proof that no AI
+  was involved. A developer using an AI-assisted editor with no
+  trailer, no agent login, and no marker is classified HUMAN.
+
+UNKNOWN: the commit cannot be classified honestly. Two cases:
+  - the author identity is missing from the git log record, or
+  - the author is a bot account (name ends in [bot]) that is NOT in
+    the verified signal table (for example github-actions[bot]).
+  Unknown bots are never called HUMAN and never called AGENT.
+
+Everything the tool reports about agents is a DETECTED share
+(lower bound): an agent that leaves no verified signal is missed,
+so the true agent share is at least as high as the number shown.
+Never read the output as "X% of your code was written by AI" as a
+fact; the honest reading is "at least X% of merged lines carry a
+verified agent signal".
+

@@ -1,0 +1,856 @@
+e53779745c68014135936790c819a3e3f09bba41ee64cde2d4237931f3bbc535231c80637e69548dBenedikt Frankebenedikt@franke.techGitHubnoreply@github.com2026-12-02T18:25:53+01:002026-12-02T18:25:53+01:00Fix CI for webonyx/graphql-php 15.43.2 and bensampo/laravel-enum 5 (#2827)
+
+webonyx/graphql-php 15.43.2 stops computing a field's complexity once its
+children exceed the maximum, so the pagination test needs a maximum the
+children stay below.
+
+bensampo/laravel-enum < 6 is not generic, which PHPStan reports when the
+lowest dependencies resolve to it.
+
+[robot] Generated with Claude Code
+3	0	phpstan.neon
+1	1	tests/Unit/Schema/Directives/ComplexityDirectiveTest.php
+
+ee64cde2d4237931f3bbc535231c80637e69548d66fcd2d85abd64891ffed227ab884c2ce174ed7fBenedikt Frankebenedikt@franke.techGitHubnoreply@github.com2026-12-02T18:05:07+01:002026-12-02T18:05:07+01:00Direct agents to put tests in the existing test class of the subject (#2826)
+
+Name the test location by src path and point nested mutation tests to
+the per-relation classes in tests/Integration/Execution/MutationExecutor.
+
+[robot] Generated with Claude Code
+2	1	.ai/AGENTS.md
+
+66fcd2d85abd64891ffed227ab884c2ce174ed7f4e8207a173c35631307a7d5fe9d6e867c283d404Benedikt Frankebenedikt.franke@mll.comBenedikt Frankebenedikt.franke@mll.com2026-12-01T16:59:09+01:002026-12-01T16:59:09+01:00v6.77.1
+
+[robot] Generated with Claude Code
+
+6	0	CHANGELOG.md
+
+4e8207a173c35631307a7d5fe9d6e867c283d4048c165c4eae2ebb85a702784d885c7b80e41e9f69Benedikt Frankebenedikt@franke.techGitHubnoreply@github.com2026-12-01T16:58:57+01:002026-12-01T16:58:57+01:00Fail nested HasOne and MorphOne upsert with an ID other than the existing related model's (#2824)
+
+* Fail nested HasOne and MorphOne upsert with an ID that exists nowhere
+
+The upsert kept the existing related model and filled the new ID into
+its primary key, silently re-keying it and orphaning rows that reference
+the old key.
+
+[robot] Generated with Claude Code
+
+* Check the upsert ID against the existing HasOne child in NestedOneToOne
+
+The check in UpsertModel missed an ID of another parent's child, which
+find() returns and SaveModel then moves under this parent. It also
+rejected the child's own ID when the relation includes rows the model's
+default query hides. Comparing against the loaded child covers both.
+
+Tests assert the message literally instead of through its builder.
+
+[robot] Generated with Claude Code
+
+* Close the HasOne docs with the upsert ID rule
+
+[robot] Generated with Claude Code
+
+* Let the database decide whether the upsert ID matches the HasOne child
+
+A string comparison rejected IDs the database matches, such as "01"
+for 1 or a different case under a case-insensitive collation, and the
+second child of a parent that already holds two.
+
+[robot] Generated with Claude Code
+
+* Ignore non-scalar upsert ID arguments in NestedOneToOne
+
+A field named id with @nest holds an ArgumentSet, which ResolveNested
+partitions away only after this check.
+
+[robot] Generated with Claude Code
+
+* Name deleting in a separate mutation as the second remedy
+
+Within one input, upsert runs before delete, so the delete has to come
+from an earlier mutation.
+
+[robot] Generated with Claude Code
+
+* Assert the HasOne child of the parent keeps its title too
+
+[robot] Generated with Claude Code
+
+* Read the upsert ID only from arguments without their own resolver
+
+Partition the upsert arguments like ResolveNested does before
+UpsertModel, so an id argument with @nest or another resolver never
+reaches the check. This replaces the scalar filter.
+
+[robot] Generated with Claude Code
+
+* Name both cases the HasOne upsert ID rule prevents
+
+[robot] Generated with Claude Code
+
+* Keep the existing related model's key out of the upsert error
+
+A schema may hide the key of the related model; the error must not reveal it.
+
+[robot] Generated with Claude Code
+
+* Match the upsert ID strictly against the HasOne child's key
+
+The database query let a relation with an ungrouped orWhere pass any ID,
+and let a case-insensitive key match and then rewrite its casing.
+
+Load the child with all columns, so a relation with a custom select()
+still yields its key, like https://github.com/nuwave/lighthouse/pull/2798.
+Name both remedies in the error and the docs, ending with create.
+Cover another parent's MorphOne child, an ID in another form,
+an ID argument with @nest, and a projected relation.
+
+[robot] Generated with Claude Code
+3	0	docs/6/eloquent/nested-mutations.md
+3	0	docs/master/eloquent/nested-mutations.md
+30	1	src/Execution/Arguments/NestedOneToOne.php
+195	0	tests/Integration/Execution/MutationExecutor/HasOneTest.php
+71	0	tests/Integration/Execution/MutationExecutor/MorphOneTest.php
+7	0	tests/Utils/Models/Task.php
+
+8c165c4eae2ebb85a702784d885c7b80e41e9f6916c0eb27da15990c60ebcd84ffb427e71e41bc39Benedikt Frankebenedikt@franke.techGitHubnoreply@github.com2026-11-30T17:27:13+01:002026-11-30T17:27:13+01:00Let git worktrees run their own compose project (#2822)
+
+All checkouts shared the compose project `lighthouse`, so concurrent test runs
+from several git worktrees truncated each other's tables in one mysql container.
+
+A worktree's .env can now set COMPOSE_PROJECT_NAME, documented in CONTRIBUTING.md
+and declared in .env.example. The php image gets a fixed name, so worktrees
+share one image instead of each building their own.
+
+[robot] Generated with Claude Code
+2	0	.env.example
+9	0	CONTRIBUTING.md
+1	0	docker-compose.yml
+
+16c0eb27da15990c60ebcd84ffb427e71e41bc39dc93e51439acd38699bfaa2879b6521ebbee8206Benedikt Frankebenedikt@franke.techGitHubnoreply@github.com2026-11-30T16:54:36+01:002026-11-30T16:54:36+01:00Fix Rector config for rector/rector 2.9 (#2819)
+
+* Fix Rector config for rector/rector 2.9
+
+Rector 2.9 removed SetList::PHP_* and the skipped rules
+FlipTypeControlToUseExclusiveTypeRector and ObjectExplicitBoolCompareRector.
+Use withPhpSets() to derive the PHP sets from composer.json and skip their
+replacement ExplicitNullableObjectInstanceRector.
+
+[robot] Generated with Claude Code
+
+* Apply Rector PHP 5.5 set: __CLASS__ to self::class
+
+[robot] Generated with Claude Code
+13	18	rector.php
+2	2	tests/Integration/Schema/Directives/BuilderDirectiveTest.php
+2	2	tests/Utils/Models/Location.php
+
+dc93e51439acd38699bfaa2879b6521ebbee8206afe79fe1e494fffcb86673d5438fc4e28e37960bBenedikt Frankebenedikt.franke@mll.comBenedikt Frankebenedikt.franke@mll.com2026-11-30T16:47:15+01:002026-11-30T16:47:15+01:00v6.77.0
+
+[robot] Generated with Claude Code
+
+10	0	CHANGELOG.md
+
+afe79fe1e494fffcb86673d5438fc4e28e37960bf63afefb0a20e3581b9e09015657f2e76b3c3066Benedikt Frankebenedikt@franke.techGitHubnoreply@github.com2026-11-30T16:41:47+01:002026-11-30T16:41:47+01:00Replay subscriptions with enum variables (#1415)
+75	2	src/Subscriptions/Subscriber.php
+170	2	tests/Integration/Subscriptions/SubscriptionTest.php
+2	0	tests/Unit/Subscriptions/Iterators/IteratorTestBase.php
+7	2	tests/Unit/Subscriptions/SubscriberTest.php
+
+f63afefb0a20e3581b9e09015657f2e76b3c3066a51b3f3f2bb7bb2113895575ab3eaef7ed1afb7bBenedikt Frankebenedikt.franke@mll.comBenedikt Frankebenedikt.franke@mll.com2026-11-30T16:19:24+01:002026-11-30T16:19:24+01:00v6.76.2
+
+[robot] Generated with Claude Code
+
+6	0	CHANGELOG.md
+
+a51b3f3f2bb7bb2113895575ab3eaef7ed1afb7ba5ff04768b56b99b858be895912f1d49ab035b1aBenedikt Frankebenedikt@franke.techGitHubnoreply@github.com2026-11-30T16:15:54+01:002026-11-30T16:15:54+01:00Fail nested BelongsTo and MorphTo connect with non-existing ID (#2067)
+2	0	docs/6/eloquent/nested-mutations.md
+2	0	docs/master/eloquent/nested-mutations.md
+20	1	src/Execution/Arguments/NestedBelongsTo.php
+7	3	src/Execution/Arguments/NestedMorphTo.php
+62	0	tests/Integration/Execution/MutationExecutor/BelongsToTest.php
+21	0	tests/Integration/Execution/MutationExecutor/MorphToTest.php
+
+a5ff04768b56b99b858be895912f1d49ab035b1addad94f00cf3ceb50f51d509952923e3f54bf8a1Benedikt Frankebenedikt.franke@mll.comBenedikt Frankebenedikt.franke@mll.com2026-11-30T16:01:26+01:002026-11-30T16:01:26+01:00v6.76.1
+
+[robot] Generated with Claude Code
+
+7	0	CHANGELOG.md
+
+ddad94f00cf3ceb50f51d509952923e3f54bf8a1cf940577f91935faa4e86f460aa48222e3a43698Benedikt Frankebenedikt@franke.techGitHubnoreply@github.com2026-11-30T15:59:13+01:002026-11-30T15:59:13+01:00Detect registered types also defined in the schema when validating (#1963)
+
+* Validate duplicate registered type
+
+https://github.com/nuwave/lighthouse/issues/1962
+
+* Apply fixes from StyleCI
+
+* Detect registered types also defined in the schema when validating
+
+Types registered before the schema loads silently shadow schema definitions
+of the same name. Track names from register() and registerLazy() and check
+them against the schema in validate-schema. overwrite() stays the way to
+replace a schema type on purpose.
+
+[robot] Generated with Claude Code
+
+* Leave CHANGELOG.md to the release process
+
+[robot] Generated with Claude Code
+
+* Check for duplicate registered types before building the schema
+
+Building the schema converts directives eagerly, which can resolve a
+registered type that conflicts with the schema and fail before the
+duplicate check reports the collision.
+
+[robot] Generated with Claude Code
+
+* Cover lazy registration and overwrites in duplicate type validation
+
+[robot] Generated with Claude Code
+
+* Document that registered types must not duplicate schema types
+
+[robot] Generated with Claude Code
+
+* Let lazy types take precedence over schema types
+
+overwriteLazy() did not replace a type defined in the schema, because
+search() and possibleTypes() checked the schema before lazy types.
+Lazy types now win like register() and overwrite() already did.
+
+[robot] Generated with Claude Code
+
+* Name the duplicate check and its tests after what they verify
+
+[robot] Generated with Claude Code
+
+* Link the validate-schema command from the duplicate type note
+
+[robot] Generated with Claude Code
+4	0	docs/master/digging-deeper/adding-types-programmatically.md
+26	10	src/Schema/TypeRegistry.php
+4	0	src/Schema/Validator.php
+93	0	tests/Integration/Schema/ValidatorTest.php
+37	0	tests/Unit/Schema/TypeRegistryTest.php
+
+cf940577f91935faa4e86f460aa48222e3a43698ec51e8604d9ea8512f810fc1ec2e638f80cdaf24Benedikt Frankebenedikt.franke@mll.comBenedikt Frankebenedikt.franke@mll.com2026-11-30T15:06:58+01:002026-11-30T15:06:58+01:00v6.76.0
+
+[robot] Generated with Claude Code
+
+14	0	CHANGELOG.md
+
+ec51e8604d9ea8512f810fc1ec2e638f80cdaf24f2ba80451bf508154f9646c9b192cffd2c9bafd7Anders Sogaardandershagbard@gmail.comGitHubnoreply@github.com2026-11-30T15:03:37+01:002026-11-30T15:03:37+01:00Support custom root type names through the schema definition (#2077)
+
+* Add changeable root types
+
+* Remove sprintf and Str::of
+
+* Revert changes
+
+* Add fallback
+
+* Change param name for consistency
+
+* Support custom root type names through the schema definition
+
+Root types are read from `schema { query: ... mutation: ... subscription: ... }`
+and `extend schema { ... }` instead of being hardcoded to Query, Mutation and
+Subscription. Without a schema definition, the default names still apply.
+
+Co-authored-by: Anders Sogaard <andershagbard@gmail.com>
+
+[robot] Generated with Claude Code
+
+* Allow TypeRegistry to load fields without a DocumentAST
+
+[robot] Generated with Claude Code
+
+* Test subscriptions on a custom root type name
+
+[robot] Generated with Claude Code
+
+* Mark the optional DocumentAST of TypeValue for v7
+
+[robot] Generated with Claude Code
+
+* Shorten DocumentAST::defaultRootTypeName()
+
+[robot] Generated with Claude Code
+
+* Propose the resolver command of the default root type name
+
+[robot] Generated with Claude Code
+
+* Explain why a schema definition must list the query root
+
+[robot] Generated with Claude Code
+
+* Reject directives on the schema definition
+
+They were silently ignored, e.g. a federation @link would not be detected.
+
+[robot] Generated with Claude Code
+
+* Deprecate RootType::isRootType()
+
+It only knows the default root type names.
+
+[robot] Generated with Claude Code
+
+* Throw when a custom root type is not defined
+
+[robot] Generated with Claude Code
+
+* Print the schema definition of federation subgraphs with custom root type names
+
+[robot] Generated with Claude Code
+
+* Reject conflicting root operation types
+
+Throw on a second schema definition, an extension redefining a root
+operation type, and one type used for multiple root operation types.
+Also align exception wording with the spec.
+
+[robot] Generated with Claude Code
+
+* Extract optional root type lookup in SchemaBuilder
+
+[robot] Generated with Claude Code
+
+* Remove all root types from the additional types of the federation printer
+
+[robot] Generated with Claude Code
+
+* Simplify root type lookups
+
+Pass strict as a named argument, split nested calls, hoist the root
+types out of the cache control visitor and drop a redundant docblock.
+
+[robot] Generated with Claude Code
+
+* Shorten deprecation entry in CHANGELOG
+
+[robot] Generated with Claude Code
+
+* Test @can, cache control and @node on custom root type names
+
+[robot] Generated with Claude Code
+
+* Require DocumentAST in TypeValue
+
+A fallback `new DocumentAST()` left `$hash` uninitialized.
+`TypeValue` is not marked `@api`, so the signature may change in a minor release.
+
+[robot] Generated with Claude Code
+
+* Refactor query type definition with error handling
+
+Ensure query type is defined and handle errors for non-root query types.
+
+Co-authored-by: Copilot Autofix powered by AI <175728472+Copilot@users.noreply.github.com>
+
+* Split RootTypes PHPStan type over multiple lines
+
+[robot] Generated with Claude Code
+
+* Import TypeRegistry in ASTManipulator
+
+[robot] Generated with Claude Code
+
+* Extract default query type creation in federation
+
+[robot] Generated with Claude Code
+
+* Replace string cast with null coalescing in federation printer
+
+[robot] Generated with Claude Code
+
+* Extract query type name variable in NodeDirective
+
+[robot] Generated with Claude Code
+
+* Expose DocumentAST as public property of TypeValue
+
+[robot] Generated with Claude Code
+
+* Add TypeValue::defaultRootTypeName() to simplify root type checks
+
+[robot] Generated with Claude Code
+
+* Mark RootType::isRootType() for removal in v7
+
+[robot] Generated with Claude Code
+
+* Split schema nodes array over multiple lines
+
+[robot] Generated with Claude Code
+
+* Ignore non-nullable schema definition on webonyx/graphql-php < 15.2
+
+[robot] Generated with Claude Code
+
+* Omit default root types from the schema cache
+
+Keeps unserializing the cache as cheap as before for schemas with default root type names.
+
+[robot] Generated with Claude Code
+
+---------
+
+Co-authored-by: Benedikt Franke <benedikt.franke@mll.com>
+Co-authored-by: Copilot Autofix powered by AI <175728472+Copilot@users.noreply.github.com>
+23	0	docs/6/the-basics/schema.md
+23	0	docs/master/the-basics/schema.md
+1	1	src/Async/AsyncDirective.php
+1	1	src/Auth/CanDirective.php
+1	1	src/Auth/CanResolvedDirective.php
+9	4	src/CacheControl/CacheControlServiceProvider.php
+1	2	src/Defer/DeferrableDirective.php
+13	2	src/Federation/ASTManipulator.php
+14	9	src/Federation/FederationPrinter.php
+5	1	src/Federation/SchemaPrinter.php
+2	1	src/GlobalId/NodeDirective.php
+1	2	src/Schema/AST/ASTBuilder.php
+81	1	src/Schema/AST/DocumentAST.php
+1	2	src/Schema/Directives/WithCountDirective.php
+1	2	src/Schema/Directives/WithDirective.php
+1	1	src/Schema/Factories/FieldFactory.php
+7	4	src/Schema/ResolverProvider.php
+1	0	src/Schema/RootType.php
+21	13	src/Schema/SchemaBuilder.php
+2	2	src/Schema/TypeRegistry.php
+9	9	src/Schema/Values/FieldValue.php
+10	3	src/Schema/Values/TypeValue.php
+21	0	tests/Integration/CacheControl/CacheControlDirectiveTest.php
+29	0	tests/Integration/Federation/FederationSchemaTest.php
+168	0	tests/Integration/RootTypesTest.php
+33	0	tests/Integration/Subscriptions/SubscriptionTest.php
+19	0	tests/Unit/Auth/CanDirectiveTest.php
+159	0	tests/Unit/Schema/AST/DocumentASTTest.php
+5	3	tests/Unit/Schema/ResolverProviderTest.php
+
+f2ba80451bf508154f9646c9b192cffd2c9bafd7187b3c664d3dca93c58a56e9abd3afaaeefa4203Benedikt Frankebenedikt.franke@mll.comBenedikt Frankebenedikt.franke@mll.com2026-11-30T11:59:16+01:002026-11-30T11:59:16+01:00v6.75.0
+
+[robot] Generated with Claude Code
+
+6	0	CHANGELOG.md
+
+187b3c664d3dca93c58a56e9abd3afaaeefa4203aa001c3bd1b5326a64d22c232c9875753b67da9bAsish Kumar87874775+officialasishkumar@users.noreply.github.comGitHubnoreply@github.com2026-11-30T16:29:11+05:302026-11-30T11:59:11+01:00Add `@morphedByMany` directive (#2817)
+
+Completes the list of Eloquent relationship types tracked in #332 by
+adding a directive for the inverse side of a polymorphic many-to-many
+relationship, defined through `morphedByMany()` on the model.
+
+Like `@morphToMany`, it resolves the relation through the batch loader
+and supports the `type` argument (PAGINATOR, SIMPLE, CONNECTION) along
+with `scopes`, `defaultCount`, `maxCount` and `edgeType`. Nested
+mutations already treat any `MorphToMany` relation like `BelongsToMany`,
+so they work for this relation too; this is now noted in the docs.
+68	0	docs/master/api-reference/directives.md
+4	0	docs/master/eloquent/nested-mutations.md
+76	0	src/Schema/Directives/MorphedByManyDirective.php
+239	0	tests/Integration/Schema/Directives/MorphedByManyDirectiveTest.php
+
+aa001c3bd1b5326a64d22c232c9875753b67da9b06bc7cb2be2e5784d5a22719a9e5ebee6a6da241Benedikt Frankebenedikt.franke@mll.comBenedikt Frankebenedikt.franke@mll.com2026-11-30T11:00:14+01:002026-11-30T11:00:14+01:00v6.74.3
+
+[robot] Generated with Claude Code
+
+6	0	CHANGELOG.md
+
+06bc7cb2be2e5784d5a22719a9e5ebee6a6da241f663e0e2acb553e65cb88d52efdb9014ee7198cdLilian Giraudo69634059+liliangiraudo5@users.noreply.github.comGitHubnoreply@github.com2026-11-30T10:59:47+01:002026-11-30T10:59:47+01:00Load @with relations onto every instance of a duplicated row (#2807)
+
+RelationBatchLoader kept one parent per model key, so when the same row
+was hydrated into two instances under one path (e.g. a belongsToMany
+with two pivot rows to the same model), only the last instance got the
+relation. @with and @withCount then ran the field resolver on an
+instance without it: a lazy load per duplicate, or a missing *_count
+attribute.
+
+The paginated loader dedupes its UNION subqueries by model key, so it
+still runs one subquery per row.
+
+Co-authored-by: Lilian Giraudo <l.giraudo@la-boite-immo.com>
+Co-authored-by: Benedikt Franke <benedikt.franke@mll.com>
+6	3	src/Execution/BatchLoader/RelationBatchLoader.php
+10	8	src/Execution/ModelsLoader/PaginatedModelsLoader.php
+104	0	tests/Integration/Schema/Directives/HasManyDirectiveTest.php
+52	0	tests/Integration/Schema/Directives/WithCountDirectiveTest.php
+52	0	tests/Integration/Schema/Directives/WithDirectiveTest.php
+
+f663e0e2acb553e65cb88d52efdb9014ee7198cda31e6b6e8a6feed85fea6a2a8110740cedc843b5Benedikt Frankebenedikt.franke@mll.comBenedikt Frankebenedikt.franke@mll.com2026-11-30T09:36:45+01:002026-11-30T09:36:45+01:00v6.74.2
+
+[robot] Generated with Claude Code
+
+10	0	CHANGELOG.md
+
+a31e6b6e8a6feed85fea6a2a8110740cedc843b506955201393681399327a71db8f35aab81083e54Benedikt Frankebenedikt@franke.techGitHubnoreply@github.com2026-11-30T09:35:28+01:002026-11-30T09:35:28+01:00Improve directive descriptions and sync docs with code (#2812)
+
+* Format directive descriptions with one sentence per line
+
+[robot] Generated with Claude Code
+
+* Prettify docs
+
+* Restore code blocks in directives docs and format missed descriptions
+
+The formatter paired `"""` across markdown fences, which reflowed PHP examples
+and skipped the descriptions in between.
+
+[robot] Generated with Claude Code
+
+* Split @async return type sentence
+
+[robot] Generated with Claude Code
+
+* Clarify when to specify the relation argument
+
+[robot] Generated with Claude Code
+
+* Clarify what the edgeType argument does
+
+[robot] Generated with Claude Code
+
+* Split @cache isPrivate description
+
+[robot] Generated with Claude Code
+
+* Improve wording of directive descriptions
+
+[robot] Generated with Claude Code
+
+* Sync directive definitions between docs and code
+
+[robot] Generated with Claude Code
+
+* Describe and document @mock
+
+[robot] Generated with Claude Code
+
+* Mention that global field middleware directives apply to every field
+
+[robot] Generated with Claude Code
+
+* Remove filler words from prose
+
+[robot] Generated with Claude Code
+
+* Document that @trim and @convertEmptyStringsToNull apply to every field by default
+
+[robot] Generated with Claude Code
+
+* Put one sentence per line in Markdown
+
+[robot] Generated with Claude Code
+
+* Put one sentence per line in PHP comments
+
+[robot] Generated with Claude Code
+
+* Copy event classes into the events docs from src
+
+The docs held outdated copies with hard-wrapped comments.
+
+[robot] Generated with Claude Code
+
+* Put one sentence per line in comments of docs code examples
+
+[robot] Generated with Claude Code
+
+* Fix grammar of JSON length operator descriptions
+
+[robot] Generated with Claude Code
+
+* Keep ManipulateResult description in one sentence
+
+[robot] Generated with Claude Code
+
+* Split ResolveInfo description in resolvers docs
+
+[robot] Generated with Claude Code
+
+* Shorten subscription expiry sentence
+
+[robot] Generated with Claude Code
+
+* Shorten ModelBinding comment
+
+[robot] Generated with Claude Code
+
+* Remove superlative filler from docs
+
+[robot] Generated with Claude Code
+
+* Split sentences over 150 characters
+
+[robot] Generated with Claude Code
+
+---------
+
+Co-authored-by: spawnia <12158000+spawnia@users.noreply.github.com>
+1	3	.github/PULL_REQUEST_TEMPLATE.md
+3	3	CONTRIBUTING.md
+28	21	UPGRADE.md
+3	2	docs/master/api-reference/commands.md
+159	195	docs/master/api-reference/directives.md
+25	59	docs/master/api-reference/events.md
+6	6	docs/master/api-reference/resolvers.md
+3	2	docs/master/api-reference/scalars.md
+10	7	docs/master/concepts/arg-resolvers.md
+2	1	docs/master/concepts/request-lifecycle.md
+5	3	docs/master/custom-directives/field-directives.md
+4	5	docs/master/custom-directives/getting-started.md
+15	11	docs/master/custom-directives/input-value-directives.md
+5	3	docs/master/digging-deeper/adding-types-programmatically.md
+3	3	docs/master/digging-deeper/client-directives.md
+4	3	docs/master/digging-deeper/error-handling.md
+2	2	docs/master/digging-deeper/extending-lighthouse.md
+7	4	docs/master/digging-deeper/feature-toggles.md
+1	2	docs/master/digging-deeper/file-uploads.md
+3	2	docs/master/digging-deeper/ordering.md
+16	14	docs/master/eloquent/complex-where-conditions.md
+8	7	docs/master/eloquent/getting-started.md
+12	9	docs/master/eloquent/nested-mutations.md
+4	4	docs/master/eloquent/polymorphic-relationships.md
+8	7	docs/master/eloquent/relationships.md
+4	3	docs/master/eloquent/soft-deleting.md
+2	1	docs/master/federation/entities.md
+1	1	docs/master/federation/entity-representations.md
+3	2	docs/master/federation/getting-started.md
+7	4	docs/master/federation/reference-resolvers.md
+3	2	docs/master/getting-started/migrating-to-lighthouse.md
+3	2	docs/master/performance/caching.md
+8	7	docs/master/performance/n-plus-one.md
+4	2	docs/master/performance/query-caching.md
+1	1	docs/master/performance/server-configuration.md
+11	7	docs/master/security/authentication.md
+6	5	docs/master/security/authorization.md
+2	2	docs/master/security/resource-exhaustion.md
+5	3	docs/master/security/sanitization.md
+6	4	docs/master/security/validation.md
+6	6	docs/master/subscriptions/defining-fields.md
+5	5	docs/master/subscriptions/filtering-subscriptions.md
+7	7	docs/master/subscriptions/getting-started.md
+18	5	docs/master/testing/extensions.md
+10	8	docs/master/testing/phpunit.md
+4	2	docs/master/testing/rector.md
+1	1	docs/master/the-basics/best-practices.md
+2	2	docs/master/the-basics/directives.md
+14	11	docs/master/the-basics/fields.md
+3	3	docs/master/the-basics/types.md
+3	4	src/Async/AsyncDirective.php
+3	6	src/Auth/BaseCanDirective.php
+6	10	src/Auth/CanDirective.php
+2	2	src/Auth/CanFindDirective.php
+2	2	src/Auth/CanQueryDirective.php
+1	2	src/Auth/GuardDirective.php
+2	3	src/Bind/BindDirective.php
+2	4	src/Bind/ModelBinding.php
+7	8	src/Cache/CacheDirective.php
+2	4	src/Console/LighthouseGeneratorCommand.php
+1	2	src/Defer/Defer.php
+2	2	src/Defer/DeferrableDirective.php
+1	2	src/Events/BuildExtensionsResponse.php
+1	2	src/Events/ManipulateResult.php
+3	6	src/Execution/Arguments/ArgPartitioner.php
+7	9	src/Execution/Arguments/ArgumentSet.php
+1	2	src/Execution/Arguments/ArgumentSetFactory.php
+2	3	src/Execution/Arguments/NestedBelongsTo.php
+2	3	src/Execution/Arguments/NestedManyToMany.php
+1	2	src/Execution/Arguments/ResolveNested.php
+3	5	src/Execution/Arguments/SaveModel.php
+1	2	src/Execution/ModelsLoader/PaginatedModelsLoader.php
+1	1	src/Execution/ModelsLoader/SimpleModelsLoader.php
+3	6	src/Execution/Utils/FieldPath.php
+1	2	src/Execution/Utils/Subscription.php
+1	2	src/Federation/ASTManipulator.php
+1	3	src/Federation/Directives/ComposeDirectiveDirective.php
+2	2	src/Federation/Directives/ExtendsDirective.php
+4	4	src/Federation/Directives/ExternalDirective.php
+3	6	src/Federation/Directives/InaccessibleDirective.php
+1	2	src/Federation/Directives/InterfaceObjectDirective.php
+1	2	src/Federation/Directives/KeyDirective.php
+5	4	src/Federation/Directives/OverrideDirective.php
+4	6	src/Federation/Directives/ProvidesDirective.php
+4	5	src/Federation/Directives/RequiresDirective.php
+3	6	src/Federation/Directives/ShareableDirective.php
+2	2	src/Federation/Directives/TagDirective.php
+1	1	src/Federation/Types/Any.php
+1	1	src/GlobalId/Base64GlobalId.php
+2	2	src/GlobalId/GlobalId.php
+4	4	src/GlobalId/GlobalIdDirective.php
+1	2	src/GlobalId/NodeDirective.php
+2	3	src/GlobalId/NodeRegistry.php
+1	2	src/GraphQL.php
+1	1	src/Http/Middleware/AcceptJson.php
+1	1	src/Http/routes.php
+1	2	src/Pagination/ConnectionField.php
+1	1	src/Pagination/Cursor.php
+2	1	src/Pagination/PaginateDirective.php
+2	2	src/Pagination/PaginationArgs.php
+5	9	src/Schema/AST/ASTBuilder.php
+2	3	src/Schema/AST/ASTHelper.php
+5	9	src/Schema/AST/DocumentAST.php
+2	2	src/Schema/Directives/BelongsToDirective.php
+6	5	src/Schema/Directives/BelongsToManyDirective.php
+2	0	src/Schema/Directives/ConvertEmptyStringsToNullDirective.php
+1	2	src/Schema/Directives/CreateDirective.php
+1	2	src/Schema/Directives/CreateManyDirective.php
+3	6	src/Schema/Directives/DeleteDirective.php
+2	2	src/Schema/Directives/DropArgsDirective.php
+1	2	src/Schema/Directives/EnumDirective.php
+6	5	src/Schema/Directives/HasManyDirective.php
+8	5	src/Schema/Directives/HasManyThroughDirective.php
+2	2	src/Schema/Directives/HasOneDirective.php
+2	2	src/Schema/Directives/HasOneThroughDirective.php
+2	1	src/Schema/Directives/HideDirective.php
+3	6	src/Schema/Directives/InjectDirective.php
+1	2	src/Schema/Directives/LazyLoadDirective.php
+1	2	src/Schema/Directives/LikeDirective.php
+7	8	src/Schema/Directives/LimitDirective.php
+1	2	src/Schema/Directives/MethodDirective.php
+6	5	src/Schema/Directives/MorphManyDirective.php
+2	2	src/Schema/Directives/MorphOneDirective.php
+2	2	src/Schema/Directives/MorphToDirective.php
+6	5	src/Schema/Directives/MorphToManyDirective.php
+1	2	src/Schema/Directives/NamespaceDirective.php
+1	2	src/Schema/Directives/NestDirective.php
+1	2	src/Schema/Directives/RelationDirective.php
+2	2	src/Schema/Directives/RenameArgsDirective.php
+1	0	src/Schema/Directives/SanitizeDirective.php
+1	1	src/Schema/Directives/ScopeDirective.php
+2	1	src/Schema/Directives/ShowDirective.php
+1	2	src/Schema/Directives/SpreadDirective.php
+3	2	src/Schema/Directives/ThrottleDirective.php
+1	0	src/Schema/Directives/TransformArgsDirective.php
+2	0	src/Schema/Directives/TrimDirective.php
+1	2	src/Schema/Directives/UpdateDirective.php
+1	2	src/Schema/Directives/UpdateManyDirective.php
+2	2	src/Schema/Directives/UploadDirective.php
+1	2	src/Schema/Directives/UpsertDirective.php
+1	2	src/Schema/Directives/UpsertManyDirective.php
+1	2	src/Schema/Directives/WhereBetweenDirective.php
+1	2	src/Schema/Directives/WhereNotBetweenDirective.php
+3	3	src/Schema/Directives/WithCountDirective.php
+2	2	src/Schema/Directives/WithDirective.php
+2	4	src/Schema/ResolverProvider.php
+3	5	src/Schema/SchemaBuilder.php
+3	5	src/Schema/TypeRegistry.php
+1	1	src/Schema/Validator.php
+2	2	src/Schema/Values/FieldValue.php
+1	2	src/SoftDeletes/SoftDeletesDirective.php
+1	2	src/Subscriptions/Directives/BroadcastDirective.php
+3	4	src/Subscriptions/Storage/RedisStorageManager.php
+1	2	src/Subscriptions/SubscriptionResolverProvider.php
+1	1	src/Support/AppVersion.php
+1	2	src/Support/Contracts/ArgResolver.php
+2	4	src/Support/Contracts/PreSaveArgumentsAware.php
+1	2	src/Support/Contracts/ProvidesCacheableValidationRules.php
+1	2	src/Support/Contracts/ProvidesValidationRules.php
+7	10	src/Support/Contracts/SaveAwareArgResolver.php
+2	2	src/Support/DriverManager.php
+1	1	src/Support/Utils.php
+2	4	src/Testing/MakesGraphQLRequests.php
+2	4	src/Testing/MakesGraphQLRequestsLumen.php
+1	1	src/Testing/MockDirective.php
+2	3	src/Testing/RefreshesSchemaCache.php
+2	2	src/Tracing/TracingDirective.php
+3	4	src/Validation/BaseRulesDirective.php
+1	2	src/Validation/RulesDirective.php
+1	2	src/Validation/RulesForArrayDirective.php
+2	3	src/Validation/RulesGatherer.php
+1	0	src/Validation/ValidateDirective.php
+2	3	src/Validation/ValidatorDirective.php
+6	8	src/WhereConditions/SQLOperator.php
+5	7	src/WhereConditions/WhereHasConditionsDirective.php
+21	33	src/lighthouse.php
+1	2	tests/Integration/LifecycleEventsTest.php
+1	2	tests/Integration/Validation/RulesDirectiveTest.php
+1	2	tests/Integration/Validation/RulesForArrayDirectiveTest.php
+1	2	tests/TestCase.php
+2	2	tests/Unit/Execution/Arguments/ArgumentSetTest.php
+1	2	tests/Unit/Rector/RootResolverSignatureRector/bootstrap.php
+
+06955201393681399327a71db8f35aab81083e540c0a21abeb75eb82ff117ffc5063f733e0dfe5e6Benedikt Frankebenedikt@franke.techGitHubnoreply@github.com2026-11-18T13:15:38+01:002026-11-18T13:15:38+01:00Count benchmarks with Tally (#2816)
+
+* Count benchmarks with Tally
+
+Tally counts instructions, cycles and memory under a CPU simulation, so
+the numbers do not depend on the speed of the machine. It replaces
+PHPBench.
+
+`benchmarks/` is a Composer project of its own with a committed lock,
+since Tally needs PHP 8.2 and Lighthouse supports PHP 8.0. It runs
+through Make in a `php:8.5-cli` image pinned by digest. Renovate updates
+the digest and the lock monthly.
+
+The expected numbers must come from CI, so they are not committed yet.
+
+[robot] Generated with Claude Code
+
+* Accept the benchmark counts of the first CI run
+
+[robot] Generated with Claude Code
+1	1	.ai/AGENTS.md
+0	1	.gitattributes
+36	0	.github/workflows/benchmarks.yml
+2	26	.github/workflows/validate.yml
+2	0	.gitignore
+18	2	CONTRIBUTING.md
+33	4	Makefile
+11	0	benchmarks/Dockerfile
+0	94	benchmarks/HugeRequestBench.php
+0	124	benchmarks/HugeResponseBench.php
+38	0	benchmarks/composer.json
+9728	0	benchmarks/composer.lock
+6	0	benchmarks/phpstan.neon.dist
+12	0	benchmarks/rector.php
+7	15	benchmarks/{ => src}/ASTUnserializationBench.php
+3	0	benchmarks/{ => src}/BenchmarkTestCase.php
+81	0	benchmarks/src/HugeRequestBench.php
+112	0	benchmarks/src/HugeResponseBench.php
+12	21	benchmarks/{ => src}/QueryBench.php
+5	0	benchmarks/tally.php
+0	2	composer.json
+0	5	phpbench.json
+0	3	phpstan.neon
+0	2	rector.php
+
+0c0a21abeb75eb82ff117ffc5063f733e0dfe5e6f8074de6956b566b12494e0fe4acb86504937dddBenedikt Frankebenedikt.franke@mll.comBenedikt Frankebenedikt.franke@mll.com2026-11-18T11:00:21+01:002026-11-18T11:00:21+01:00v6.74.1
+
+6	0	CHANGELOG.md
+
+f8074de6956b566b12494e0fe4acb86504937ddd7f5d83c25af0aa4d066e8e51378045d3e539f208Benedikt Frankebenedikt@franke.techGitHubnoreply@github.com2026-11-18T10:51:09+01:002026-11-18T10:51:09+01:00Support all versions of webonyx/graphql-php ^15 again (#2815)
+
+* Support all versions of webonyx/graphql-php ^15 again
+
+Type::BUILT_IN_SCALAR_NAMES only exists since webonyx/graphql-php 15.31,
+while composer.json allows ^15. Narrow the root types FederationPrinter
+passes to SchemaConfig, which webonyx/graphql-php 15.39 types strictly.
+
+[robot] Generated with Claude Code
+
+* Put each built-in scalar name on its own line
+
+[robot] Generated with Claude Code
+
+* Extract built-in scalar names into a constant
+
+[robot] Generated with Claude Code
+4	0	phpstan.neon
+6	2	src/Federation/FederationPrinter.php
+10	1	src/Schema/TypeRegistry.php
+
+7f5d83c25af0aa4d066e8e51378045d3e539f208c40fb83fe238fd7b91331c76ab6729206140acafBenedikt Frankebenedikt.franke@mll.comBenedikt Frankebenedikt.franke@mll.com2026-11-18T09:30:37+01:002026-11-18T09:30:37+01:00ci: allow installing package versions with security advisories
+
+Composer blocks laravel/framework 9 to 11 because of security advisories,
+so CI can no longer install the older Laravel versions this library
+supports. policy.advisories.block replaces the deprecated
+audit.block-insecure and per-package ignore lists, and needs no new entry
+for the next advisory. Consumers are unaffected, since Composer reads
+config only from the root package.
+
+[robot] Generated with Claude Code
+
+5	0	composer.json
